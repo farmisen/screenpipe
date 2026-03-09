@@ -189,12 +189,13 @@ const DEFAULT_IGNORED_WINDOWS_PER_OS: Record<string, string[]> = {
 	linux: ["Info center", "Discover", "Parted"],
 };
 
-// Default Pi agent preset — local coding agent with screenpipe search skill
+// Default AI preset (enterprise build uses Anthropic directly)
 const DEFAULT_PI_PRESET: AIPreset = {
-	id: "pi-agent",
-	provider: "pi",
-	url: "",
-	model: "claude-haiku-4-5",
+	id: "anthropic-claude",
+	provider: "anthropic",
+	apiKey: "",
+	url: "https://api.anthropic.com",
+	model: "claude-sonnet-4-5-20250514",
 	maxContextChars: 200000,
 	defaultPreset: true,
 	prompt: "",
@@ -359,17 +360,15 @@ function createSettingsStore() {
 			needsUpdate = true;
 		}
 
-		// Migration: Add Pi agent preset for existing users and make it default
-		const hasPiPreset = settings.aiPresets?.some(
-			(p: any) => p.id === "pi-agent" || p.provider === "pi"
-		);
-		if (settings.aiPresets && settings.aiPresets.length > 0 && !hasPiPreset) {
-			// Demote all existing presets from default
-			settings.aiPresets = settings.aiPresets.map((p: any) => ({ ...p, defaultPreset: false }));
-			// Add Pi as default at the front
-			settings.aiPresets = [DEFAULT_PI_PRESET as any, ...settings.aiPresets];
-			needsUpdate = true;
-		}
+		// Migration: Add Pi agent preset — DISABLED for enterprise/custom builds
+		// const hasPiPreset = settings.aiPresets?.some(
+		// 	(p: any) => p.id === "pi-agent" || p.provider === "pi"
+		// );
+		// if (settings.aiPresets && settings.aiPresets.length > 0 && !hasPiPreset) {
+		// 	settings.aiPresets = settings.aiPresets.map((p: any) => ({ ...p, defaultPreset: false }));
+		// 	settings.aiPresets = [DEFAULT_PI_PRESET as any, ...settings.aiPresets];
+		// 	needsUpdate = true;
+		// }
 
 		// Migration: Remove screenpipe-cloud presets (replaced by Pi agent)
 		if (settings.aiPresets?.some((p: any) => p.provider === "screenpipe-cloud")) {

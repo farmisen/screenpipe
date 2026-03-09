@@ -208,10 +208,10 @@ const OnboardingStatus: React.FC<OnboardingStatusProps> = ({
   const ensureDefaultPreset = async () => {
     if (settings.aiPresets.length === 0) {
       const defaultPreset = {
-        id: "pi-agent",
-        provider: "pi" as const,
+        id: "anthropic-claude",
+        provider: "anthropic" as const,
         url: "",
-        model: "claude-haiku-4-5",
+        model: "claude-sonnet-4-5-20250514",
         maxContextChars: 200000,
         defaultPreset: true,
         prompt: "",

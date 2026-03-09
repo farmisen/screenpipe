@@ -170,10 +170,10 @@ export default function EngineStartup({
       await updateSettings({
         aiPresets: [
           {
-            id: "pi-agent",
-            provider: "pi" as const,
+            id: "anthropic-claude",
+            provider: "anthropic" as const,
             url: "",
-            model: "claude-haiku-4-5",
+            model: "claude-sonnet-4-5-20250514",
             maxContextChars: 200000,
             defaultPreset: true,
             prompt: "",

@@ -2452,6 +2452,23 @@ async fn main() {
                             pi::cleanup_pi(&pi_state).await;
                         }
                     });
+
+                    // Use _exit() to skip C++ atexit/static destructors.
+                    // When quitting via macOS menu bar or Cmd+Q, [NSApplication terminate:]
+                    // calls exit() which triggers __cxa_finalize_ranges. The whisper/ggml
+                    // Metal GPU context registers a global destructor that asserts during
+                    // teardown (ggml_metal_rsets_free), causing SIGABRT.
+                    // The tray "quit" handler already uses _exit(), but this path also
+                    // needs it to cover menu bar quit and Cmd+Q.
+                    #[cfg(unix)]
+                    {
+                        extern "C" {
+                            fn _exit(status: i32) -> !;
+                        }
+                        unsafe {
+                            _exit(0);
+                        }
+                    }
                 }
 
                 tauri::RunEvent::WindowEvent {
